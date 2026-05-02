@@ -1,0 +1,12 @@
+{
+    "name": "erp-whatsapp-bridge",
+    "private": true,
+    "workspaces": [
+      "packages/*"
+    ],
+    "scripts": {
+      "dev:backend": "npm run dev -w packages/backend",
+      "dev:lib": "npm run dev -w packages/frontend-lib",
+      "build:lib": "npm run build -w packages/frontend-lib"
+    }
+  }
