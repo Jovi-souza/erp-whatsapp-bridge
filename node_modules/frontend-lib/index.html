@@ -1,18 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alfa ERP Autopecas - Integração</title>
-  </head>
-  <body>
-    <div id="app">
-      <erp-whatsapp-sender 
-        phone="5511999999999" 
-        report-name="Relatorio_Vendas_Maio">
-      </erp-whatsapp-sender>
-    </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alfa ERP - Teste de Integração</title>
+  <style>
+      body { font-family: 'Segoe UI', sans-serif; padding: 40px; background-color: #f0f2f5; }
+      .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+      .btn-erp { 
+          background-color: #007bff; color: white; border: none; 
+          padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px;
+      }
+      .btn-erp:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Módulo de Vendas</h1>
+    <p>Clique abaixo para enviar o relatório de fechamento ao cliente.</p>
+    
+    <button class="btn-erp" onclick="abrirEnvioRelatorio()">
+        Enviar Relatório via WhatsApp
+    </button>
+  </div>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <script type="module" src="/src/main.ts"></script>
+
+  <script>
+    function abrirEnvioRelatorio() {
+      const dadosDoCliente = {
+        phone: "5511999999999",
+        type: "document",
+        content: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        filename: "Relatorio_Venda_001.pdf"
+      };
+
+      if (window.WppService) {
+          window.WppService.showSendInterface(dadosDoCliente);
+      } else {
+          console.error("Erro: SDK do WhatsApp não carregada.");
+      }
+    }
+  </script>
+</body>
 </html>

@@ -1,13 +1,11 @@
 import { defineCustomElement } from 'vue';
-import ErpWhatsappBtn from './components/ErpWhatsappBtn.ce.vue';
+import WppModal from './components/WppModal.ce.vue';
+import { WhatsappService } from './service/WhatsappService';
 
-// 1. Transformar o componente Vue em um Custom Element (Web Component)
-// O sufixo .ce.vue faz o Vue embutir o CSS no Shadow DOM automaticamente
-const ErpWhatsappElement = defineCustomElement(ErpWhatsappBtn);
+const WppModalElement = defineCustomElement(WppModal);
+customElements.define('wpp-sdk-modal', WppModalElement);
 
-// 2. Registrar o elemento no navegador
-// Agora o browser entende a tag <erp-whatsapp-sender>
-customElements.define('erp-whatsapp-sender', ErpWhatsappElement);
+const modalInstance = document.createElement('wpp-sdk-modal');
+document.body.appendChild(modalInstance);
 
-// 3. Exportar para caso você queira usar como componente normal em outro projeto Vue 3
-export { ErpWhatsappBtn };
+(window as any).WppService = WhatsappService;
